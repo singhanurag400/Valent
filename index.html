@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Anjana ❤️</title>
+    <title>For AnuGirl ❤️</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -14,52 +15,92 @@
             height: 100vh;
             background-color: #ffe6e6;
             margin: 0;
-            overflow: hidden; 
+            overflow: hidden;
             text-align: center;
         }
-        .container { position: relative; z-index: 10; }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
         h1 {
             color: #d32f2f;
             font-size: 2.5rem;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
         }
+
         .gif-container img {
             width: 250px;
+            height: auto;
             border-radius: 15px;
             margin-bottom: 20px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
+
         .buttons {
             display: flex;
-            gap: 20px;
+            flex-wrap: wrap;
             justify-content: center;
+            gap: 20px;
+            align-items: center;
             margin-top: 20px;
         }
+
         .btn {
             padding: 12px 24px;
             font-size: 1.2rem;
-            border-radius: 50px;
             cursor: pointer;
             border: none;
+            border-radius: 50px;
             transition: all 0.3s ease;
+            outline: none;
         }
-        #yesBtn { background-color: #ff4081; color: white; font-weight: bold; }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn:hover {
+            background-color: #f50057;
+            transform: scale(1.05);
+        }
+
         #noBtn {
             background-color: #fff;
             color: #ff4081;
             font-weight: bold;
             border: 2px solid #ff4081;
         }
-        #success-message { display: none; flex-direction: column; align-items: center; }
+
+        #noBtn:hover {
+            background-color: #ffe6e6;
+        }
+
+        #success-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
     </style>
 </head>
 <body>
+
     <div id="question-screen" class="container">
         <div class="gif-container">
-            <img src="https://media1.tenor.com/m/fA2fVjY_3cIAAAAC/cute-cat.gif">
+            <img src="https://media1.tenor.com/m/fA2fVjY_3cIAAAAC/cute-cat.gif" alt="Cute cat">
         </div>
-        <h1>Anjana, will you be my Valentine? 🌹</h1>
+        <h1>AnuGirl, will you be my Valentine? 🌹</h1>
         <div class="buttons">
             <button class="btn" id="yesBtn" onclick="acceptLove()">Yes</button>
             <button class="btn" id="noBtn" onclick="rejectLove()">No</button>
@@ -68,28 +109,37 @@
 
     <div id="success-message">
         <div class="gif-container">
-            <img src="https://media1.tenor.com/m/l5_u4J0xVzAAAAAC/mocha-bear.gif">
+            <img src="https://media1.tenor.com/m/l5_u4J0xVzAAAAAC/mocha-bear.gif" alt="Kisses">
         </div>
-        <h1>Yay! Love you Anjana! ❤️</h1>
+        <h1>Yay! Love you AnuGirl! ❤️</h1>
     </div>
 
     <script>
         let yesFontSize = 1.2;
         let yesPadding = 12;
+
         const phrases = [
-            "No","Are you sure?","Really sure?","Anjana please! 🥺",
-            "Don't do this!","I'm gonna cry...","You're breaking my heart!",
+            "No",
+            "Are you sure?",
+            "Really sure?",
+            "AnuGirl please! 🥺",
+            "Don't do this!",
+            "I'm gonna cry...",
+            "You're breaking my heart!",
             "Just say Yes! ❤️"
         ];
+
         let phraseIndex = 0;
 
         function rejectLove() {
             const yesBtn = document.getElementById('yesBtn');
             const noBtn = document.getElementById('noBtn');
+
             yesFontSize += 0.5;
             yesPadding += 5;
-            yesBtn.style.fontSize = yesFontSize + "rem";
-            yesBtn.style.padding = yesPadding + "px " + (yesPadding * 2) + "px";
+            yesBtn.style.fontSize = `${yesFontSize}rem`;
+            yesBtn.style.padding = `${yesPadding}px ${yesPadding * 2}px`;
+
             phraseIndex = (phraseIndex + 1) % phrases.length;
             noBtn.innerText = phrases[phraseIndex];
         }
@@ -100,5 +150,6 @@
             document.body.style.backgroundColor = "#ffccbc";
         }
     </script>
+
 </body>
 </html>
